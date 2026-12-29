@@ -21,9 +21,11 @@ MosparoCaptchaValidator
     :option string verifiableFields: Comma-separated list of additional field names that should be checked.
     :option Denkwerk\MosparoForm\Domain\Model\Form\MosparoFormDefinitionInterface formDefinition: Used to extract and normalize form structure.
 
-    ..  php:method:: __construct(FormNormalizerManager $formNormalizerManager)
+    ..  php:method:: __construct(FormNormalizerManager $formNormalizerManager, RequestFactory $requestFactory, StreamFactoryInterface $streamFactory)
 
         :param FormNormalizerManager $formNormalizerManager: The form normalizer manager service.
+        :param RequestFactory $requestFactory: The TYPO3 request factory used to send the requests to mosparo.
+        :param StreamFactoryInterface $streamFactory: The PSR-17 stream factory used by the mosparo API client.
 
     ..  php:method:: isValid(mixed $value)
 

@@ -18,7 +18,10 @@ namespace Denkwerk\MosparoForm\Validation\Validator;
 use Denkwerk\MosparoForm\Domain\Model\Form\FormsMosparoFormDefinition;
 use Denkwerk\MosparoForm\Domain\Model\Form\MosparoFormDefinitionInterface;
 use Denkwerk\MosparoForm\FormNormalizer\FormNormalizerManager;
+use Denkwerk\MosparoForm\Http\MosparoHttpClient;
 use Mosparo\ApiClient\Client;
+use Psr\Http\Message\StreamFactoryInterface;
+use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Extbase\Validation\Validator\AbstractValidator;
 use TYPO3\CMS\Form\Domain\Model\FormDefinition;
@@ -34,6 +37,8 @@ final class MosparoCaptchaValidator extends AbstractValidator
 
     public function __construct(
         protected FormNormalizerManager $formNormalizerManager,
+        protected RequestFactory $requestFactory,
+        protected StreamFactoryInterface $streamFactory,
     ) {
     }
 
@@ -116,7 +121,7 @@ final class MosparoCaptchaValidator extends AbstractValidator
         $configuration['verifyServer'] = rtrim($typoScriptSetupArray['plugin.']['tx_mosparoform.']['settings.']['projects.'][$selectedProject . '.']['verifyServer'] ?? '', '/');
         $configuration['publicKey'] = $typoScriptSetupArray['plugin.']['tx_mosparoform.']['settings.']['projects.'][$selectedProject . '.']['publicKey']  ?? '';
         $configuration['privateKey'] = $typoScriptSetupArray['plugin.']['tx_mosparoform.']['settings.']['projects.'][$selectedProject . '.']['privateKey'] ?? '';
-        $configuration['auth'] = $typoScriptSetupArray['plugin.']['tx_mosparoform.']['settings.']['projects.'][$selectedProject . '.']['auth'] ?? null;
+        $configuration['sslVerify'] = trim($typoScriptSetupArray['plugin.']['tx_mosparoform.']['settings.']['projects.'][$selectedProject . '.']['sslVerify'] ?? '');
 
         if (
             $configuration['verifyServer'] === '' ||
@@ -127,14 +132,20 @@ final class MosparoCaptchaValidator extends AbstractValidator
             return;
         }
 
+        $requestOptions = [];
+        if ($configuration['sslVerify'] !== '') {
+            // TypoScript only provides strings, so "true"/"false" or "1"/"0" must be converted to boolean.
+            // Any other value is used as path to a CA bundle file.
+            $requestOptions['verify'] = filter_var($configuration['sslVerify'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $configuration['sslVerify'];
+        }
+
         $client = new Client(
             $configuration['verifyServer'],
             $configuration['publicKey'],
             $configuration['privateKey'],
-            [
-                'verify' => false,
-                'auth' => $configuration['auth'] ?? null,
-            ]
+            new MosparoHttpClient($this->requestFactory, $requestOptions),
+            $this->requestFactory,
+            $this->streamFactory
         );
 
         if (isset($_POST['_mosparo_submitToken'], $_POST['_mosparo_validationToken']) === false) {

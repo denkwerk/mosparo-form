@@ -49,3 +49,9 @@ settings:
     category: mosparoForm.projects.default
     label: 'Private key'
     description: 'Private key of the project in mosparo'
+  plugin.tx_mosparoform.settings.projects.default.sslVerify:
+    type: string
+    default: ''
+    category: mosparoForm.projects.default
+    label: 'SSL verify'
+    description: 'Verify the TLS certificate of the verify server: true (verify), false (do not verify) or path to a CA bundle file. If empty, $GLOBALS[''TYPO3_CONF_VARS''][''HTTP''][''verify''] is used.'

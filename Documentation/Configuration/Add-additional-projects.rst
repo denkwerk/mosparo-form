@@ -25,9 +25,9 @@ To configure custom projects in the site settings, perform the following steps.
 #. Create an additional site set in your provider extension.
 
    ..  code-block:: yaml
-       :caption: EXT:site_package/Configuration/Sets/ExtendMospraoForm/config.yaml
+       :caption: EXT:site_package/Configuration/Sets/ExtendMosparoForm/config.yaml
 
-        name: exapmle/extendMosparo
+        name: example/extendMosparo
         label: Extend mosparo project list
 
    ..  seealso::
@@ -36,7 +36,7 @@ To configure custom projects in the site settings, perform the following steps.
 #.  Now add a :ref:`settings.definitions.yaml <t3coreapi:site-settings-definition>` file to define additional projects in the :ref:`Site settings editor <t3coreapi:site-settings-editor>`.
 
     ..  code-block:: yaml
-        :caption: EXT:site_package/Configuration/Sets/ExtendMospraoForm/settings.definitions.yaml
+        :caption: EXT:site_package/Configuration/Sets/ExtendMosparoForm/settings.definitions.yaml
 
         categories:
             mosparoForm:
@@ -48,40 +48,63 @@ To configure custom projects in the site settings, perform the following steps.
                 label: 'EXAMPLE'
                 parent: mosparoForm.projects
 
-            settings:
-                plugin.tx_mosparoform.settings.projects.EXAMPLE.publicServer:
-                    type: string
-                    default: ''
-                    category: mosparoForm.projects.EXAMPLE
-                    label: 'Public server'
-                    description: 'Host of your mosparo installation, which is used in the frontend'
-                plugin.tx_mosparoform.settings.projects.EXAMPLE.verifyServer:
-                    type: string
-                    default: ''
-                    category: mosparoForm.projects.EXAMPLE
-                    label: 'Verify Server'
-                    description: 'Host of your mosparo installation, which is used at the backend verification'
-                plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid:
-                    type: string
-                    default: ''
-                    category: mosparoForm.projects.EXAMPLE
-                    label: 'UUID'
-                    description: 'Unique identification number of the project in mosparo'
-                plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey:
-                    type: string
-                    default: ''
-                    category: mosparoForm.projects.EXAMPLE
-                    label: 'Public key'
-                    description: 'Public key of the project in mosparo'
-                plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey:
-                    type: string
-                    default: ''
-                    category: mosparoForm.projects.EXAMPLE
-                    label: 'Private key'
-                    description: 'Private key of the project in mosparo'
+        settings:
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.publicServer:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'Public server'
+                description: 'Host of your mosparo installation, which is used in the frontend'
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.verifyServer:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'Verify Server'
+                description: 'Host of your mosparo installation, which is used at the backend verification'
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'UUID'
+                description: 'Unique identification number of the project in mosparo'
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'Public key'
+                description: 'Public key of the project in mosparo'
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'Private key'
+                description: 'Private key of the project in mosparo'
+            plugin.tx_mosparoform.settings.projects.EXAMPLE.sslVerify:
+                type: string
+                default: ''
+                category: mosparoForm.projects.EXAMPLE
+                label: 'SSL verify'
+                description: 'Verify the TLS certificate of the verify server: true, false or path to a CA bundle file. Empty uses the global TYPO3 setting.'
 
     ..  note::
         Replace "**EXAMPLE**" with a descriptive name that clearly indicates which project you're configuring. This name will be used as the identifier when selecting the project.
+
+#.  Now add a :file:`setup.typoscript` file to pass the site settings of the new project to the TypoScript setup.
+
+    ..  code-block:: typoscript
+        :caption: EXT:site_package/Configuration/Sets/ExtendMosparoForm/setup.typoscript
+
+        plugin.tx_mosparoform.settings.projects.EXAMPLE {
+            publicServer={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicServer}
+            verifyServer={$plugin.tx_mosparoform.settings.projects.EXAMPLE.verifyServer}
+            uuid={$plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid}
+            publicKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey}
+            privateKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey}
+            sslVerify={$plugin.tx_mosparoform.settings.projects.EXAMPLE.sslVerify}
+        }
+
+    ..  note::
+        If this file is missing, the "defaultProject" will be used instead of the new project.
 
 #. Now add the new set as “dependencies” to your base site set. The same way as for :ref:`_include-site-set`.
 
@@ -107,6 +130,7 @@ To add an additional project, you only need to include the following in your :fi
         uuid=
         publicKey=
         privateKey=
+        sslVerify=
     }
 
 ..  note::
@@ -136,6 +160,8 @@ You can also configure it to appear in the backend :ref:`Submodule "Constant Edi
          publicKey=
          # cat=Form mosparo/02_EXAMPLE/EXAMPLE/50; type=string; label=Private key of the project in mosparo
          privateKey=
+         # cat=Form mosparo/02_EXAMPLE/EXAMPLE/60; type=string; label=Verify the TLS certificate of the verify server: true, false or path to a CA bundle file
+         sslVerify=
      }
 
 and then in the :file:`setup.typoscript`, we need to set the following:
@@ -149,6 +175,7 @@ and then in the :file:`setup.typoscript`, we need to set the following:
          uuid={$plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid}
          publicKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey}
          privateKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey}
+         sslVerify={$plugin.tx_mosparoform.settings.projects.EXAMPLE.sslVerify}
      }
 
 ..  note::

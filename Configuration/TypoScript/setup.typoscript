@@ -17,6 +17,7 @@ plugin.tx_mosparoform {
                 uuid={$plugin.tx_mosparoform.settings.projects.default.uuid}
                 publicKey={$plugin.tx_mosparoform.settings.projects.default.publicKey}
                 privateKey={$plugin.tx_mosparoform.settings.projects.default.privateKey}
+                sslVerify={$plugin.tx_mosparoform.settings.projects.default.sslVerify}
             }
         }
     }

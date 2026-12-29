@@ -81,6 +81,7 @@ You can add the settings over a TypoScript file like this:
                 uuid=<Unique identification number of the project in mosparo>
                 publicKey=<Public key of the project in mosparo>
                 privateKey=<Private key of the project in mosparo>
+                sslVerify=<Optional: true, false or path to a CA bundle file, see below>
             }
         }
     }
@@ -94,3 +95,39 @@ The settings for the `projects <https://documentation.mosparo.io/docs/usage/proj
 
 #. This can be opened under the :guilabel:`Sites > TypoScript` module using the :guilabel:`Constant Editor`.
 #. You only have to select the entry “mosparo form” under :guilabel:`Selected category` in the editor.
+
+
+.. _configure-ssl-verify:
+
+Configure the SSL verification of the mosparo verify server
+================================
+
+The option :php:`sslVerify` controls the SSL certificate verification of the :php:`verifyServer` per project:
+
+* :php:`1` or :php:`true`: verify the certificate
+* :php:`0` or :php:`false`: do not verify the certificate (not recommended, use for local development only)
+* Path to a CA bundle file, e.g. :file:`/etc/ssl/certs/internal-ca.pem`: verify the certificate against this CA bundle
+* Empty: use :php:`$GLOBALS['TYPO3_CONF_VARS']['HTTP']['verify']`
+
+..  code-block:: typoscript
+    :caption: EXT:site_package/Configuration/TypoScript/setup.typoscript
+
+    plugin.tx_mosparoform.settings.projects {
+        default.sslVerify=true
+        internal.sslVerify=/etc/ssl/certs/internal-ca.pem
+    }
+
+..  code-block:: diff
+    :caption: config/sites/my-site/settings.yaml (diff)
+
+     plugin:
+       tx_mosparoform:
+         settings:
+           projects:
+             default:
+    +          sslVerify: 'true'
+             internal:
+    +          sslVerify: '/etc/ssl/certs/internal-ca.pem'
+
+..  attention::
+    The setting is of type string, so quote :php:`'true'` and :php:`'false'` in the :file:`settings.yaml`.
