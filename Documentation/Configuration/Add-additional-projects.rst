@@ -89,6 +89,23 @@ To configure custom projects in the site settings, perform the following steps.
     ..  note::
         Replace "**EXAMPLE**" with a descriptive name that clearly indicates which project you're configuring. This name will be used as the identifier when selecting the project.
 
+#.  Now add a :file:`setup.typoscript` file to pass the site settings of the new project to the TypoScript setup.
+
+    ..  code-block:: typoscript
+        :caption: EXT:site_package/Configuration/Sets/ExtendMosparoForm/setup.typoscript
+
+        plugin.tx_mosparoform.settings.projects.EXAMPLE {
+            publicServer={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicServer}
+            verifyServer={$plugin.tx_mosparoform.settings.projects.EXAMPLE.verifyServer}
+            uuid={$plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid}
+            publicKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey}
+            privateKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey}
+            sslVerify={$plugin.tx_mosparoform.settings.projects.EXAMPLE.sslVerify}
+        }
+
+    ..  note::
+        If this file is missing, the "defaultProject" will be used instead of the new project.
+
 #. Now add the new set as “dependencies” to your base site set. The same way as for :ref:`_include-site-set`.
 
 #. Clear the TYPO3 cache through the 'Maintenance' module :guilabel:`Admin Tools > Maintenance > Flush TYPO3 and PHP Cache > Flush cache` to apply the changes.
