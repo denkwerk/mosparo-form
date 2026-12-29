@@ -107,6 +107,7 @@ To add an additional project, you only need to include the following in your :fi
         uuid=
         publicKey=
         privateKey=
+        sslVerify=
     }
 
 ..  note::
@@ -136,6 +137,8 @@ You can also configure it to appear in the backend :ref:`Submodule "Constant Edi
          publicKey=
          # cat=Form mosparo/02_EXAMPLE/EXAMPLE/50; type=string; label=Private key of the project in mosparo
          privateKey=
+         # cat=Form mosparo/02_EXAMPLE/EXAMPLE/60; type=string; label=Verify the TLS certificate of the verify server: true, false or path to a CA bundle file
+         sslVerify=
      }
 
 and then in the :file:`setup.typoscript`, we need to set the following:
@@ -149,6 +152,7 @@ and then in the :file:`setup.typoscript`, we need to set the following:
          uuid={$plugin.tx_mosparoform.settings.projects.EXAMPLE.uuid}
          publicKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.publicKey}
          privateKey={$plugin.tx_mosparoform.settings.projects.EXAMPLE.privateKey}
+         sslVerify={$plugin.tx_mosparoform.settings.projects.EXAMPLE.sslVerify}
      }
 
 ..  note::

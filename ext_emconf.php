@@ -13,7 +13,7 @@ $EM_CONF[$_EXTKEY] = [
             'php' => '8.2.0-8.5.99',
             'typo3' => '13.4.0-14.3.99',
             'forms' => '13.4.0-14.3.99',
-            'mosparo/php-api-client' => '2.0.0-2.99.99'
+            'mosparo/php-api-client' => '3.0.0-3.99.99'
         ],
         'conflicts' => [],
         'suggests' => [

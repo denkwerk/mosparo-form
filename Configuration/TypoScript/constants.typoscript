@@ -17,6 +17,8 @@ plugin.tx_mosparoform.settings {
             publicKey=
             # cat=mosparo form/02_DefaultProjects/default/50; type=string; label=Private key of the project in mosparo
             privateKey=
+            # cat=mosparo form/02_DefaultProjects/default/60; type=string; label=Verify the TLS certificate of the verify server: true (verify), false (do not verify) or path to a CA bundle file. Empty uses $GLOBALS['TYPO3_CONF_VARS']['HTTP']['verify']
+            sslVerify=
         }
     }
 }
